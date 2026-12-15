@@ -1,0 +1,140 @@
+schema_version: 1
+model_id: sdxl-turbo
+unit_id: sdxl-turbo@diffusers-generate
+operation: generate
+backend: diffusers
+backend_version: ">=0.33.0,<1.0.0"
+
+inputs: {}
+outputs:
+  image:
+    artifact_type: image
+    acceptance_rules:
+      - image_readable
+
+params:
+  prompt:
+    type: string
+    required: true
+    scope: request
+  negative_prompt:
+    type: string
+    default: ""
+    allow_auto: true
+    scope: request
+  width:
+    type: integer
+    default: 512
+    min: 256
+    max: 1024
+    multiple_of: 8
+    allow_auto: true
+    scope: request
+  height:
+    type: integer
+    default: 512
+    min: 256
+    max: 1024
+    multiple_of: 8
+    allow_auto: true
+    scope: request
+  steps:
+    type: integer
+    default: 2
+    min: 1
+    max: 8
+    allow_auto: true
+    scope: request
+  guidance_scale:
+    type: number
+    default: 0.0
+    min: 0.0
+    max: 4.0
+    allow_auto: true
+    scope: request
+  seed:
+    type: integer
+    default: auto
+    min: 0
+    max: 2147483647
+    allow_auto: true
+    scope: request
+
+options:
+  torch_dtype:
+    type: string
+    enum: ["fp16", "bf16"]
+    default: fp16
+    allow_auto: true
+    scope: init
+  variant:
+    type: string
+    enum: ["fp16"]
+    default: fp16
+    scope: init
+  cpu_offload:
+    type: string
+    enum: ["none", "model", "sequential"]
+    default: none
+    allow_auto: true
+    scope: init
+  vae_tiling:
+    type: boolean
+    default: false
+    allow_auto: true
+    scope: init
+  vae_slicing:
+    type: boolean
+    default: false
+    allow_auto: true
+    scope: init
+  attention_slicing:
+    type: boolean
+    default: false
+    allow_auto: true
+    scope: init
+
+backend_binding:
+  pipeline_cls: StableDiffusionXLPipeline
+  load_mode: single_file
+  checkpoint_role: checkpoint
+  config_relpath: configs/sdxl-turbo
+  scheduler_cls: EulerAncestralDiscreteScheduler
+  scheduler_config:
+    timestep_spacing: trailing
+  param_aliases:
+    steps: num_inference_steps
+
+weight_variants:
+  fp16_single_file:
+    resource_estimate:
+      vram_mib: 7600
+      host_ram_mib: 6144
+      reference_input:
+        width: 512
+        height: 512
+    profiles:
+      baseline:
+        options:
+          torch_dtype: fp16
+          cpu_offload: none
+          vae_tiling: false
+          vae_slicing: false
+        resource_estimate:
+          vram_mib: 7600
+          host_ram_mib: 6144
+          reference_input:
+            width: 512
+            height: 512
+      low_vram:
+        options:
+          torch_dtype: fp16
+          cpu_offload: model
+          vae_tiling: true
+          vae_slicing: true
+        resource_estimate:
+          vram_mib: 5200
+          host_ram_mib: 8192
+          reference_input:
+            width: 512
+            height: 512

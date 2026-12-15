@@ -1,0 +1,146 @@
+schema_version: 1
+model_id: z-image-turbo
+package_version: 1.0.0
+description: Tongyi-MAI Z-Image-Turbo 6B S3-DiT distilled 8-NFE model family weights (official Diffusers BF16 and Comfy-Org BF16 / INT8+FP8 / Blackwell NVFP4 variants).
+
+variants:
+  diffusers_bf16:
+    source:
+      type: huggingface
+      repo_id: Tongyi-MAI/Z-Image-Turbo
+    revision: f332072aa78be7aecdf3ee76d5c247082da564a6
+    root_dir: diffusers/z-image-turbo
+    files:
+      - remote_path: model_index.json
+        target_path: diffusers/z-image-turbo/model_index.json
+        size_bytes: 467
+      - remote_path: scheduler/scheduler_config.json
+        target_path: diffusers/z-image-turbo/scheduler/scheduler_config.json
+        size_bytes: 173
+      - remote_path: text_encoder/config.json
+        target_path: diffusers/z-image-turbo/text_encoder/config.json
+        size_bytes: 726
+      - remote_path: text_encoder/generation_config.json
+        target_path: diffusers/z-image-turbo/text_encoder/generation_config.json
+        size_bytes: 239
+      - remote_path: text_encoder/model.safetensors.index.json
+        target_path: diffusers/z-image-turbo/text_encoder/model.safetensors.index.json
+        size_bytes: 32819
+      - remote_path: text_encoder/model-00001-of-00003.safetensors
+        target_path: diffusers/z-image-turbo/text_encoder/model-00001-of-00003.safetensors
+        sha256: 328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223
+        size_bytes: 3957900840
+      - remote_path: text_encoder/model-00002-of-00003.safetensors
+        target_path: diffusers/z-image-turbo/text_encoder/model-00002-of-00003.safetensors
+        sha256: 6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5
+        size_bytes: 3987450520
+      - remote_path: text_encoder/model-00003-of-00003.safetensors
+        target_path: diffusers/z-image-turbo/text_encoder/model-00003-of-00003.safetensors
+        sha256: 7ca841ee75b9c61267c0c6148fd8d096d3d21b6d3e161256a9b878154f91fc52
+        size_bytes: 99630640
+      - remote_path: tokenizer/merges.txt
+        target_path: diffusers/z-image-turbo/tokenizer/merges.txt
+        size_bytes: 1671853
+      - remote_path: tokenizer/tokenizer.json
+        target_path: diffusers/z-image-turbo/tokenizer/tokenizer.json
+        sha256: aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4
+        size_bytes: 11422654
+      - remote_path: tokenizer/tokenizer_config.json
+        target_path: diffusers/z-image-turbo/tokenizer/tokenizer_config.json
+        size_bytes: 9732
+      - remote_path: tokenizer/vocab.json
+        target_path: diffusers/z-image-turbo/tokenizer/vocab.json
+        size_bytes: 2776833
+      - remote_path: transformer/config.json
+        target_path: diffusers/z-image-turbo/transformer/config.json
+        size_bytes: 473
+      - remote_path: transformer/diffusion_pytorch_model.safetensors.index.json
+        target_path: diffusers/z-image-turbo/transformer/diffusion_pytorch_model.safetensors.index.json
+        size_bytes: 48969
+      - remote_path: transformer/diffusion_pytorch_model-00001-of-00003.safetensors
+        target_path: diffusers/z-image-turbo/transformer/diffusion_pytorch_model-00001-of-00003.safetensors
+        sha256: 95facd593e2549e8252acb571c653d57f7ddb7f1060d4e81712f152555a88804
+        size_bytes: 9973693184
+      - remote_path: transformer/diffusion_pytorch_model-00002-of-00003.safetensors
+        target_path: diffusers/z-image-turbo/transformer/diffusion_pytorch_model-00002-of-00003.safetensors
+        sha256: a4bbe43ee184a1fb5af4b412d27555f532893bdc3165b1149e304ed82b5d7015
+        size_bytes: 9973714824
+      - remote_path: transformer/diffusion_pytorch_model-00003-of-00003.safetensors
+        target_path: diffusers/z-image-turbo/transformer/diffusion_pytorch_model-00003-of-00003.safetensors
+        sha256: aba4e37a590e63210878160a718d916d80398f4e1f78ab6c9b2b2a00d92769fa
+        size_bytes: 4672282880
+      - remote_path: vae/config.json
+        target_path: diffusers/z-image-turbo/vae/config.json
+        size_bytes: 805
+      - remote_path: vae/diffusion_pytorch_model.safetensors
+        target_path: diffusers/z-image-turbo/vae/diffusion_pytorch_model.safetensors
+        sha256: f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3
+        size_bytes: 167666902
+
+  comfyui_bf16:
+    source:
+      type: huggingface
+      repo_id: Comfy-Org/Z-Image-Turbo
+    revision: 6fc90a3b1b653e935a0d175e260736de25b84df5
+    files:
+      - role: unet
+        remote_path: split_files/diffusion_models/z_image_turbo_bf16.safetensors
+        target_path: diffusion_models/z_image_turbo_bf16.safetensors
+        sha256: 2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6
+        size_bytes: 12309866400
+      - role: clip
+        remote_path: split_files/text_encoders/qwen_3_4b.safetensors
+        target_path: text_encoders/qwen_3_4b.safetensors
+        sha256: 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a
+        size_bytes: 8044982048
+      - role: vae
+        remote_path: split_files/vae/ae.safetensors
+        target_path: vae/ae.safetensors
+        sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+        size_bytes: 335304388
+
+  comfyui_int8:
+    source:
+      type: huggingface
+      repo_id: Comfy-Org/Z-Image-Turbo
+    revision: 6fc90a3b1b653e935a0d175e260736de25b84df5
+    files:
+      - role: unet
+        remote_path: split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors
+        target_path: diffusion_models/z_image_turbo_int8_convrot.safetensors
+        sha256: be517ebd47c912a5626a588e1aeea43e6be4a43c0cdcd2b48a2a780d9f358635
+        size_bytes: 6201001296
+      - role: clip
+        remote_path: split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors
+        target_path: text_encoders/qwen_3_4b_fp8_mixed.safetensors
+        sha256: 72450b19758172c5a7273cf7de729d1c17e7f434a104a00167624cba94f68f15
+        size_bytes: 5631994051
+      - role: vae
+        remote_path: split_files/vae/ae.safetensors
+        target_path: vae/ae.safetensors
+        sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+        size_bytes: 335304388
+
+  comfyui_nvfp4:
+    hardware_requirements:
+      min_compute_capability: "10.0"
+    source:
+      type: huggingface
+      repo_id: Comfy-Org/Z-Image-Turbo
+    revision: 6fc90a3b1b653e935a0d175e260736de25b84df5
+    files:
+      - role: unet
+        remote_path: split_files/diffusion_models/z_image_turbo_nvfp4.safetensors
+        target_path: diffusion_models/z_image_turbo_nvfp4.safetensors
+        sha256: a553c889dbcb910de4c98293237573219a37007c1074a3f04576646a088bd5c8
+        size_bytes: 4509509600
+      - role: clip
+        remote_path: split_files/text_encoders/qwen_3_4b_fp4_mixed.safetensors
+        target_path: text_encoders/qwen_3_4b_fp4_mixed.safetensors
+        sha256: 7ca32dcf07dfe7692945d80fff86e3a74cb83c6206b9b223ac6836b939bb85d6
+        size_bytes: 3479416193
+      - role: vae
+        remote_path: split_files/vae/ae.safetensors
+        target_path: vae/ae.safetensors
+        sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+        size_bytes: 335304388

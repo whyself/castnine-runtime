@@ -1,0 +1,40 @@
+schema_version: 1
+artifact_types:
+  lab-frame-embedding@1:
+    artifact_type: lab-frame-embedding@1
+    kind: tensor
+    allowed_extensions:
+    - .safetensors
+    - .npy
+    required_metadata:
+    - dtype
+    - shape
+    - axes
+    - representation
+    compatibility_keys:
+    - kind
+    - dtype
+    - shape
+    - axes
+    - representation
+    constraints:
+      dtype: float32
+      shape:
+      - null
+      - 1024
+      axes:
+      - frame
+      - dim
+      representation: lab-frame-embedding-v1
+  vqa-score@1:
+    artifact_type: vqa-score@1
+    kind: json
+    allowed_extensions:
+    - .json
+    required_metadata:
+    - schema_id
+    compatibility_keys:
+    - kind
+    - schema_id
+    constraints:
+      schema_id: cast.vqa-score.v1

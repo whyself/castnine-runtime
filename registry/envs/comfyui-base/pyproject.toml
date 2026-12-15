@@ -1,0 +1,48 @@
+[project]
+name = "cast-env-comfyui-base"
+version = "0.2.0"
+description = "Unified isolated ComfyUI v0.48.0 base worker environment for Windows RTX 50-series (CUDA 12.8 / PyTorch 2.7+, built-in nodes only)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "comfyui-frontend-package==1.61.13",
+    "torch>=2.7.0",
+    "torchvision>=0.22.0",
+    "torchaudio>=2.7.0",
+    "torchsde>=0.2.6",
+    "numpy>=1.25.0",
+    "einops>=0.8.0",
+    "transformers>=4.51.0",
+    "tokenizers>=0.21.0",
+    "sentencepiece>=0.2.0",
+    "safetensors>=0.5.3",
+    "aiohttp>=3.11.8",
+    "yarl>=1.18.0",
+    "pyyaml>=6.0.2",
+    "pillow>=11.0.0",
+    "scipy>=1.15.0",
+    "tqdm>=4.67.0",
+    "psutil>=6.1.0",
+    "alembic>=1.13.0",
+    "SQLAlchemy>=2.0.0",
+    "filelock>=3.16.0",
+    "av>=17.1.0",
+    "comfy-aimdo==0.6.2",
+    "comfy-kitchen==0.2.43",
+    "requests>=2.32.0",
+    "simpleeval>=1.0.0",
+    "blake3>=1.0.0",
+    "kornia>=0.7.1",
+    "spandrel>=0.4.1",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }

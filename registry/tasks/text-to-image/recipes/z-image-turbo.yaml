@@ -1,0 +1,17 @@
+schema_version: 1
+recipe_id: z-image-turbo
+task: text-to-image@1
+description: Generate images with Z-Image-Turbo across Diffusers and ComfyUI (BF16 / INT8 / NVFP4).
+colocate: none
+steps:
+  - step_id: gen
+    candidates:
+      - model: z-image-turbo
+        operation: generate
+        backend: diffusers
+      - model: z-image-turbo
+        operation: generate
+        backend: comfyui
+outputs:
+  image:
+    from: gen.image

@@ -1,0 +1,79 @@
+schema_version: 1
+backend_id: lightx2v
+adapter: backends.lightx2v.tools
+engine_version: "5cd83015f06805ef02fc24bf7ed48df5203d2e9e"
+default_env_profile: lightx2v-base
+
+hardware_requirements:
+  platforms:
+    - linux
+  arch:
+    - x86_64
+  accelerators:
+    - cuda
+  min_cuda_version: "12.4"
+  min_vram_mib: 24576
+
+capabilities:
+  external_vram_release: true
+  graceful_interrupt: false
+  in_step_quality_callback: false
+  template_node_self_check: false
+  step_progress_callback: true
+  in_process_handoff: false
+
+tools:
+  lightx2v_load:
+    description: Load or hot-reuse LightX2VPipeline(config) matching instance_fingerprint.
+    args:
+      model_path:
+        type: string
+        required: true
+        affects_fingerprint: true
+      model_cls:
+        type: string
+        required: true
+        affects_fingerprint: true
+      task:
+        type: string
+        required: true
+        affects_fingerprint: true
+      base_config_path:
+        type: string
+        required: true
+        affects_fingerprint: true
+      instance_fingerprint:
+        type: string
+        required: true
+      init_options:
+        type: object
+        required: false
+        affects_fingerprint: true
+    returns:
+      - loaded_fingerprint
+      - load_ms
+
+  lightx2v_generate:
+    description: Run LightX2VPipeline.generate with per-request parameters and stream step progress.
+    args:
+      instance_fingerprint:
+        type: string
+        required: true
+      request_params:
+        type: object
+        required: true
+        affects_fingerprint: false
+      output_dir:
+        type: string
+        required: true
+    returns:
+      - outputs
+      - infer_ms
+      - steps_completed
+
+  lightx2v_release:
+    description: Call pipe.close() and clear CUDA cache inside the managed LightX2V worker.
+    args: {}
+    returns:
+      - released
+      - cleared_fingerprint

@@ -1,0 +1,17 @@
+schema_version: 1
+model_id: realesrgan-x2plus
+package_version: 1.0.0
+description: RealESRGAN 2x image super-resolution weights.
+
+variants:
+  x2plus_pth:
+    source:
+      type: direct_url
+      url: https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+    revision: v0.2.1
+    files:
+      - role: upscale_model
+        remote_path: RealESRGAN_x2plus.pth
+        target_path: upscale_models/RealESRGAN_x2plus.pth
+        sha256: 49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb
+        size_bytes: 67061725

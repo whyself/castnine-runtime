@@ -1,0 +1,21 @@
+schema_version: 1
+task_id: image-super-resolution@1
+mode: declarative
+description: Upscale a single input image by an integer spatial factor.
+inputs:
+  image:
+    artifact_type: image
+    required: true
+outputs:
+  image:
+    artifact_type: image
+params:
+  scale:
+    type: integer
+    required: false
+    enum: [2, 4]
+    allow_auto: true
+    description: Spatial upscaling factor applied to width and height.
+acceptance_rules:
+  - image_readable
+  - image_scale_matches

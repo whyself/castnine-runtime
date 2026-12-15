@@ -1,0 +1,9 @@
+# Cast Runtime default control-plane configuration
+data_dir: D:/castnine-data
+host: 127.0.0.1
+port: 8421
+device: cuda:0
+idle_timeout_sec: 300
+poll_interval_sec: 2.0
+default_timeout_sec: 1800
+gc_default_max_age_days: 7

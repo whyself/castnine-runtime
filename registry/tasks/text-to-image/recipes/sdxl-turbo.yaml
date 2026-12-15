@@ -1,0 +1,17 @@
+schema_version: 1
+recipe_id: sdxl-turbo
+task: text-to-image@1
+description: Fast 1-4 step image generation with SDXL-Turbo across Diffusers and ComfyUI.
+colocate: none
+steps:
+  - step_id: gen
+    candidates:
+      - model: sdxl-turbo
+        operation: generate
+        backend: diffusers
+      - model: sdxl-turbo
+        operation: generate
+        backend: comfyui
+outputs:
+  image:
+    from: gen.image

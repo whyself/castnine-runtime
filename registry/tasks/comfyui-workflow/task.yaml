@@ -1,0 +1,30 @@
+schema_version: 1
+task_id: comfyui-workflow@1
+mode: comfyui_passthrough
+description: Execute an arbitrary exported ComfyUI API workflow JSON with optional dynamic node overrides, input asset uploads, and managed output collection.
+inputs: {}
+outputs:
+  image:
+    artifact_type: image
+params:
+  workflow_api_json:
+    type: object
+    required: true
+    description: Raw ComfyUI API format workflow graph JSON object.
+  node_overrides:
+    type: object
+    required: false
+    allow_auto: true
+    description: "Optional mapping of node_id to {field: value} applied before submission."
+  input_node_mapping:
+    type: object
+    required: false
+    allow_auto: true
+    description: "Optional mapping of input port name to {node_id, field} for uploaded input artifacts."
+  output_node_mapping:
+    type: object
+    required: false
+    allow_auto: true
+    description: "Optional mapping of output port name to {node_id, field?, index?}; auto-detected from output nodes when omitted."
+acceptance_rules:
+  - image_readable

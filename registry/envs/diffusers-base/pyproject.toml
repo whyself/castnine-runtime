@@ -1,0 +1,29 @@
+[project]
+name = "cast-env-diffusers-base"
+version = "0.2.0"
+description = "Unified isolated Diffusers 0.43.0 base worker environment for Windows RTX 50-series (CUDA 12.8 / PyTorch 2.7+)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.7.0",
+    "torchvision>=0.22.0",
+    "diffusers==0.43.0",
+    "transformers>=4.51.0",
+    "huggingface-hub>=1.32.0,<3.0.0",
+    "accelerate>=1.6.0",
+    "safetensors>=0.8.0",
+    "pillow>=11.0.0",
+    "numpy>=2.0.0",
+    "omegaconf>=2.3.0",
+    "invisible-watermark>=0.2.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }

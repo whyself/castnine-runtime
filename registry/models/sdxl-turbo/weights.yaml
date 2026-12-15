@@ -1,0 +1,45 @@
+schema_version: 1
+model_id: sdxl-turbo
+package_version: 1.0.0
+description: SDXL-Turbo single-file FP16 checkpoint supporting fast 1-4 step text-to-image on Diffusers and ComfyUI.
+
+variants:
+  fp16_single_file:
+    source:
+      type: huggingface
+      repo_id: stabilityai/sdxl-turbo
+    revision: 71153311d3dbb46851df1931d3ca6e939de83304
+    files:
+      - role: checkpoint
+        remote_path: sd_xl_turbo_1.0_fp16.safetensors
+        target_path: checkpoints/sd_xl_turbo_1.0_fp16.safetensors
+        sha256: e869ac7d6942cb327d68d5ed83a40447aadf20e0c3358d98b2cc9e270db0da26
+        size_bytes: 6938081905
+      - remote_path: model_index.json
+        target_path: configs/sdxl-turbo/model_index.json
+      - remote_path: scheduler/scheduler_config.json
+        target_path: configs/sdxl-turbo/scheduler/scheduler_config.json
+      - remote_path: text_encoder/config.json
+        target_path: configs/sdxl-turbo/text_encoder/config.json
+      - remote_path: text_encoder_2/config.json
+        target_path: configs/sdxl-turbo/text_encoder_2/config.json
+      - remote_path: tokenizer/merges.txt
+        target_path: configs/sdxl-turbo/tokenizer/merges.txt
+      - remote_path: tokenizer/special_tokens_map.json
+        target_path: configs/sdxl-turbo/tokenizer/special_tokens_map.json
+      - remote_path: tokenizer/tokenizer_config.json
+        target_path: configs/sdxl-turbo/tokenizer/tokenizer_config.json
+      - remote_path: tokenizer/vocab.json
+        target_path: configs/sdxl-turbo/tokenizer/vocab.json
+      - remote_path: tokenizer_2/merges.txt
+        target_path: configs/sdxl-turbo/tokenizer_2/merges.txt
+      - remote_path: tokenizer_2/special_tokens_map.json
+        target_path: configs/sdxl-turbo/tokenizer_2/special_tokens_map.json
+      - remote_path: tokenizer_2/tokenizer_config.json
+        target_path: configs/sdxl-turbo/tokenizer_2/tokenizer_config.json
+      - remote_path: tokenizer_2/vocab.json
+        target_path: configs/sdxl-turbo/tokenizer_2/vocab.json
+      - remote_path: unet/config.json
+        target_path: configs/sdxl-turbo/unet/config.json
+      - remote_path: vae/config.json
+        target_path: configs/sdxl-turbo/vae/config.json

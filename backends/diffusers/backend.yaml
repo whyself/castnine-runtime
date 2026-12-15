@@ -1,0 +1,185 @@
+schema_version: 1
+backend_id: diffusers
+adapter: backends.diffusers.tools
+engine_version: "0.43.0"
+default_env_profile: diffusers-base
+
+hardware_requirements:
+  platforms:
+    - windows
+    - linux
+  arch:
+    - x86_64
+  accelerators:
+    - cuda
+  min_cuda_version: "12.1"
+  min_vram_mib: 6144
+
+capabilities:
+  external_vram_release: true
+  graceful_interrupt: true
+  in_step_quality_callback: false
+  template_node_self_check: false
+  step_progress_callback: true
+  single_file_loading: true
+  in_process_handoff: true
+
+tools:
+  diffusers_load:
+    description: Load or hot-reuse a Diffusers pipeline matching instance_fingerprint.
+    args:
+      model_path:
+        type: string
+        required: true
+        affects_fingerprint: true
+      config_dir:
+        type: string
+        required: false
+        affects_fingerprint: true
+      pipeline_cls:
+        type: string
+        required: true
+        default: DiffusionPipeline
+        affects_fingerprint: true
+      instance_fingerprint:
+        type: string
+        required: true
+      init_options:
+        type: object
+        required: false
+        affects_fingerprint: true
+        properties:
+          torch_dtype:
+            type: string
+            allowed: ["bf16", "fp16", "fp32"]
+            default: fp16
+            allow_auto: true
+          variant:
+            type: string
+            required: false
+            allow_auto: false
+          cpu_offload:
+            type: string
+            allowed: ["none", "model", "sequential"]
+            default: none
+            allow_auto: true
+          vae_tiling:
+            type: boolean
+            default: false
+            allow_auto: true
+          vae_slicing:
+            type: boolean
+            default: false
+            allow_auto: true
+          attention_slicing:
+            type: boolean
+            default: false
+            allow_auto: true
+          scheduler_cls:
+            type: string
+            required: false
+            allow_auto: false
+          scheduler_config:
+            type: object
+            required: false
+            allow_auto: false
+    returns:
+      - loaded_fingerprint
+      - load_ms
+      - reused
+
+  diffusers_generate:
+    description: Run inference on the currently loaded pipeline with a fresh CPU Generator per request.
+    args:
+      instance_fingerprint:
+        type: string
+        required: true
+      request_params:
+        type: object
+        required: true
+        affects_fingerprint: false
+        properties:
+          prompt:
+            type: string
+            required: false
+          negative_prompt:
+            type: string
+            required: false
+          image_path:
+            type: string
+            required: false
+          seed:
+            type: integer
+            required: true
+            allow_auto: true
+          num_inference_steps:
+            type: integer
+            min: 1
+            max: 200
+            default: 4
+          guidance_scale:
+            type: number
+            min: 0.0
+            max: 30.0
+            default: 0.0
+          width:
+            type: integer
+            min: 64
+            max: 4096
+            default: 512
+          height:
+            type: integer
+            min: 64
+            max: 4096
+            default: 512
+          strength:
+            type: number
+            min: 0.0
+            max: 1.0
+            required: false
+      output_dir:
+        type: string
+        required: true
+      output_port:
+        type: string
+        required: false
+        default: image
+      output_delivery:
+        type: object
+        required: false
+      input_handles:
+        type: object
+        required: false
+    returns:
+      - outputs
+      - inproc_handles
+      - infer_ms
+      - steps_completed
+
+  diffusers_drop_handles:
+    description: Drop volatile in-process handoff handles from the worker store without unloading the pipeline.
+    args:
+      handle_ids:
+        type: array
+        items: string
+        required: true
+    returns:
+      - dropped_count
+
+  diffusers_cancel:
+    description: Deliver a concurrent cooperative cancellation signal to an in-flight diffusers_generate call.
+    concurrent: true
+    args:
+      call_id:
+        type: string
+        required: true
+    returns:
+      - accepted
+      - cooperative
+
+  diffusers_release:
+    description: Drop pipeline reference, trigger GC, and clear CUDA cache inside the managed worker.
+    args: {}
+    returns:
+      - released
+      - cleared_fingerprint

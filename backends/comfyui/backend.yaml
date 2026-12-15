@@ -1,0 +1,146 @@
+schema_version: 1
+backend_id: comfyui
+adapter: backends.comfyui.tools
+engine_version: "0.48.0"
+default_env_profile: comfyui-base
+
+hardware_requirements:
+  platforms:
+    - windows
+    - linux
+  arch:
+    - x86_64
+  accelerators:
+    - cuda
+  min_cuda_version: "12.1"
+  min_vram_mib: 4096
+
+capabilities:
+  external_vram_release: true
+  graceful_interrupt: true
+  in_step_quality_callback: false
+  template_node_self_check: true
+  step_progress_callback: true
+  managed_http_service: true
+  in_process_handoff: false
+
+launch_options:
+  vram_mode:
+    type: string
+    allowed: ["default", "lowvram"]
+    default: default
+    allow_auto: true
+    affects_worker_config: true
+
+tools:
+  comfyui_check_ready:
+    description: Verify required custom/built-in nodes, model files per folder, and system stats before submission.
+    args:
+      required_nodes:
+        type: array
+        items: string
+        required: false
+        default: []
+      required_models:
+        type: object
+        required: false
+        default: {}
+    returns:
+      - ready
+      - missing_nodes
+      - missing_models
+      - system_stats
+
+  comfyui_upload_asset:
+    description: Upload a local read-only input artifact into ComfyUI via POST /upload/image.
+    args:
+      local_path:
+        type: string
+        required: true
+      asset_type:
+        type: string
+        allowed: ["image"]
+        default: image
+      subfolder:
+        type: string
+        required: false
+        default: ""
+      overwrite:
+        type: boolean
+        required: false
+        default: true
+    returns:
+      - remote_name
+      - subfolder
+      - type
+
+  comfyui_submit_prompt:
+    description: Submit a locked ComfyUI API workflow JSON using a pre-generated lowercase UUID prompt_id.
+    args:
+      prompt_id:
+        type: string
+        required: true
+      workflow_api_json:
+        type: object
+        required: true
+      client_id:
+        type: string
+        required: true
+    returns:
+      - prompt_id
+      - external_job_id
+      - queue_number
+
+  comfyui_await_prompt:
+    description: Listen to WS /ws progress events and reconcile via GET /queue and GET /history/{prompt_id}.
+    args:
+      prompt_id:
+        type: string
+        required: true
+      client_id:
+        type: string
+        required: true
+    returns:
+      - external_status
+      - output_refs
+      - node_timings
+      - error_details
+
+  comfyui_fetch_outputs:
+    description: Download generated files via GET /view into output_dir mapped by Cast output port names.
+    args:
+      output_refs:
+        type: object
+        required: true
+      port_mapping:
+        type: object
+        required: true
+      output_dir:
+        type: string
+        required: true
+    returns:
+      - outputs
+
+  comfyui_free:
+    description: Request ComfyUI to unload models and free cached memory via POST /free.
+    args:
+      unload_models:
+        type: boolean
+        default: true
+      free_memory:
+        type: boolean
+        default: true
+    returns:
+      - accepted
+
+  comfyui_interrupt:
+    description: Remove a pending prompt from queue via POST /queue delete, interrupt active execution via POST /interrupt, and verify stop.
+    concurrent: true
+    args:
+      prompt_id:
+        type: string
+        required: true
+    returns:
+      - deleted_from_queue
+      - interrupted
+      - stopped

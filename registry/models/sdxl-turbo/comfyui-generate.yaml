@@ -1,0 +1,140 @@
+schema_version: 1
+model_id: sdxl-turbo
+unit_id: sdxl-turbo@comfyui-generate
+operation: generate
+backend: comfyui
+backend_version: ">=0.3.0,<1.0.0"
+
+inputs: {}
+outputs:
+  image:
+    artifact_type: image
+    acceptance_rules:
+      - image_readable
+
+params:
+  prompt:
+    type: string
+    required: true
+    scope: request
+  negative_prompt:
+    type: string
+    default: ""
+    allow_auto: true
+    scope: request
+  width:
+    type: integer
+    default: 512
+    min: 256
+    max: 1024
+    multiple_of: 8
+    allow_auto: true
+    scope: request
+  height:
+    type: integer
+    default: 512
+    min: 256
+    max: 1024
+    multiple_of: 8
+    allow_auto: true
+    scope: request
+  steps:
+    type: integer
+    default: 2
+    min: 1
+    max: 8
+    allow_auto: true
+    scope: request
+  guidance_scale:
+    type: number
+    default: 1.0
+    min: 1.0
+    max: 4.0
+    allow_auto: true
+    scope: request
+  seed:
+    type: integer
+    default: auto
+    min: 0
+    max: 2147483647
+    allow_auto: true
+    scope: request
+
+options:
+  vram_mode:
+    type: string
+    enum: ["default", "lowvram"]
+    default: default
+    allow_auto: true
+    scope: launch
+
+template:
+  path: comfyui-generate.api.json
+  required_nodes:
+    - CheckpointLoaderSimple
+    - CLIPTextEncode
+    - EmptyLatentImage
+    - SDTurboScheduler
+    - KSamplerSelect
+    - SamplerCustom
+    - VAEDecode
+    - SaveImage
+  weight_role_mapping:
+    checkpoint:
+      node_id: "1"
+      field: ckpt_name
+      folder: checkpoints
+  input_node_mapping: {}
+  output_node_mapping:
+    image:
+      node_id: "9"
+  param_node_mapping:
+    prompt:
+      node_id: "2"
+      field: text
+    negative_prompt:
+      node_id: "3"
+      field: text
+    width:
+      node_id: "4"
+      field: width
+    height:
+      node_id: "4"
+      field: height
+    steps:
+      node_id: "5"
+      field: steps
+    guidance_scale:
+      node_id: "7"
+      field: cfg
+    seed:
+      node_id: "7"
+      field: noise_seed
+
+weight_variants:
+  fp16_single_file:
+    resource_estimate:
+      vram_mib: 7800
+      host_ram_mib: 6144
+      reference_input:
+        width: 512
+        height: 512
+    profiles:
+      baseline:
+        options:
+          vram_mode: default
+        resource_estimate:
+          vram_mib: 7800
+          host_ram_mib: 6144
+          reference_input:
+            width: 512
+            height: 512
+      low_vram:
+        options:
+          vram_mode: lowvram
+        resource_estimate:
+          vram_mib: 5000
+          host_ram_mib: 8192
+          reference_input:
+            width: 512
+            height: 512

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments & isolated workers
+.venv/
+venv/
+.envs/
+
+# Runtime state, local caches, artifacts & model weights
+.cast/
+/artifacts/
+/outputs/
+/weights/
+/checkpoints/
+*.sqlite
+*.sqlite3
+*.db
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+
+# Secrets & logs
+.env
+.env.*
+!.env.example
+*.log
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

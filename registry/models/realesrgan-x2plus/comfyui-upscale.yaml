@@ -1,0 +1,73 @@
+schema_version: 1
+model_id: realesrgan-x2plus
+unit_id: realesrgan-x2plus@comfyui-upscale
+operation: upscale
+backend: comfyui
+backend_version: ">=0.3.0,<1.0.0"
+
+inputs:
+  image:
+    artifact_type: image
+    required: true
+outputs:
+  image:
+    artifact_type: image
+    acceptance_rules:
+      - image_readable
+      - image_scale_matches
+
+params:
+  scale:
+    type: integer
+    enum: [2]
+    default: 2
+    allow_auto: true
+    scope: request
+
+options:
+  vram_mode:
+    type: string
+    enum: ["default", "lowvram"]
+    default: default
+    allow_auto: true
+    scope: launch
+
+template:
+  path: comfyui-upscale.api.json
+  required_nodes:
+    - LoadImage
+    - UpscaleModelLoader
+    - ImageUpscaleWithModel
+    - SaveImage
+  weight_role_mapping:
+    upscale_model:
+      node_id: "2"
+      field: model_name
+      folder: upscale_models
+  input_node_mapping:
+    image:
+      node_id: "1"
+      field: image
+  output_node_mapping:
+    image:
+      node_id: "4"
+  param_node_mapping: {}
+
+weight_variants:
+  x2plus_pth:
+    resource_estimate:
+      vram_mib: 1800
+      host_ram_mib: 2048
+      reference_input:
+        width: 512
+        height: 512
+    profiles:
+      baseline:
+        options:
+          vram_mode: default
+        resource_estimate:
+          vram_mib: 1800
+          host_ram_mib: 2048
+          reference_input:
+            width: 512
+            height: 512

@@ -1,0 +1,102 @@
+schema_version: 1
+artifact_types:
+  image:
+    artifact_type: image
+    kind: image
+    allowed_extensions:
+    - .png
+    - .jpg
+    - .jpeg
+    - .webp
+    required_metadata:
+    - width
+    - height
+    - channels
+    - color_space
+    compatibility_keys:
+    - kind
+  video:
+    artifact_type: video
+    kind: video
+    allowed_extensions:
+    - .mp4
+    - .mkv
+    - .mov
+    - .webm
+    required_metadata:
+    - width
+    - height
+    - fps
+    - frame_count
+    - duration_sec
+    - codec
+    - has_audio
+    compatibility_keys:
+    - kind
+  audio:
+    artifact_type: audio
+    kind: audio
+    allowed_extensions:
+    - .wav
+    - .flac
+    - .mp3
+    required_metadata:
+    - sample_rate
+    - channels
+    - duration_sec
+    - codec
+    compatibility_keys:
+    - kind
+  mask:
+    artifact_type: mask
+    kind: mask
+    allowed_extensions:
+    - .png
+    - .npy
+    - .mp4
+    required_metadata:
+    - width
+    - height
+    - frame_count
+    - value_range
+    compatibility_keys:
+    - kind
+  tensor:
+    artifact_type: tensor
+    kind: tensor
+    allowed_extensions:
+    - .safetensors
+    - .npy
+    required_metadata:
+    - dtype
+    - shape
+    - axes
+    - representation
+    compatibility_keys:
+    - kind
+    - dtype
+    - shape
+    - axes
+    - representation
+  text:
+    artifact_type: text
+    kind: text
+    allowed_extensions:
+    - .txt
+    - .srt
+    - .vtt
+    required_metadata:
+    - format
+    - char_count
+    compatibility_keys:
+    - kind
+    - format
+  json:
+    artifact_type: json
+    kind: json
+    allowed_extensions:
+    - .json
+    required_metadata: []
+    compatibility_keys:
+    - kind
+    - schema_id

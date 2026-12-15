@@ -1,0 +1,17 @@
+schema_version: 1
+recipe_id: realesrgan-x2plus
+task: image-super-resolution@1
+description: 2x image super-resolution using RealESRGAN_x2plus on ComfyUI built-in nodes.
+colocate: none
+steps:
+  - step_id: sr
+    inputs:
+      image:
+        from: $input.image
+    candidates:
+      - model: realesrgan-x2plus
+        operation: upscale
+        backend: comfyui
+outputs:
+  image:
+    from: sr.image

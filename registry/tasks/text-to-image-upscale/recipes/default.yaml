@@ -1,0 +1,31 @@
+schema_version: 1
+recipe_id: default
+task: text-to-image-upscale@1
+description: Generate a base image and upscale it 2x with RealESRGAN-x2plus.
+colocate: none
+steps:
+  - step_id: gen
+    candidates:
+      - model: z-image-turbo
+        operation: generate
+        backend: comfyui
+      - model: z-image-turbo
+        operation: generate
+        backend: diffusers
+      - model: sdxl-turbo
+        operation: generate
+        backend: diffusers
+      - model: sdxl-turbo
+        operation: generate
+        backend: comfyui
+  - step_id: upscale
+    inputs:
+      image:
+        from: gen.image
+    candidates:
+      - model: realesrgan-x2plus
+        operation: upscale
+        backend: comfyui
+outputs:
+  image:
+    from: upscale.image

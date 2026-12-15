@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+set -eu
+
+resolve_python() {
+  for candidate in python python3; do
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 9) else 1)" >/dev/null 2>&1; then
+      printf '%s\n' "$candidate"
+      return 0
+    fi
+  done
+  echo "[pre-push] 未找到可用的 Python 3.9+，无法执行检查。" >&2
+  return 1
+}
+
+PYTHON_BIN="$(resolve_python)"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+"$PYTHON_BIN" "$REPO_ROOT/scripts/check_docs.py" --docs

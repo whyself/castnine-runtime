@@ -1,0 +1,49 @@
+schema_version: 1
+task_id: text-to-image@1
+mode: declarative
+description: Generate an RGB image from a text prompt.
+inputs: {}
+outputs:
+  image:
+    artifact_type: image
+params:
+  prompt:
+    type: string
+    required: true
+    description: Positive text prompt describing the target image.
+  negative_prompt:
+    type: string
+    required: false
+    allow_auto: true
+  width:
+    type: integer
+    required: false
+    min: 256
+    max: 2048
+    allow_auto: true
+  height:
+    type: integer
+    required: false
+    min: 256
+    max: 2048
+    allow_auto: true
+  steps:
+    type: integer
+    required: false
+    min: 1
+    max: 100
+    allow_auto: true
+  guidance_scale:
+    type: number
+    required: false
+    min: 0.0
+    max: 20.0
+    allow_auto: true
+  seed:
+    type: integer
+    required: false
+    min: 0
+    max: 2147483647
+    allow_auto: true
+acceptance_rules:
+  - image_readable
